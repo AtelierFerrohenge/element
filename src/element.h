@@ -2,7 +2,9 @@
 
 #include "godot_cpp/classes/resource.hpp"
 
-#include <godot_cpp/core/gdvirtual.gen.inc>
+#include "element_interaction.h"
+
+#include <godot_cpp/variant/typed_dictionary.hpp>
 
 using namespace godot;
 
@@ -13,16 +15,15 @@ public:
     Element() = default;
     ~Element() override = default;
 
-    void set_name(StringName p_name);
-    StringName get_name() const;
-
-    virtual Variant get_interaction(StringName element) const;
+    void set_interactions(const TypedDictionary<String, ElementInteraction> &p_interactions);
+    TypedDictionary<String, ElementInteraction> get_interactions() const;
+    void set_color(const Color &p_color);
+    Color get_color() const;
 
 protected:
     static void _bind_methods();
 
-    GDVIRTUAL1RC_REQUIRED(Variant, _get_interaction, StringName)
-
 private:
-    StringName name = "";
+    TypedDictionary<String, ElementInteraction> interactions;
+    Color color;
 };

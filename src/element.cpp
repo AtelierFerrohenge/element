@@ -1,25 +1,27 @@
 #include "element.h"
 
-void Element::set_name(StringName p_name) {
-    name = p_name;
+void Element::set_interactions(const TypedDictionary<String, ElementInteraction> &p_interactions) {
+    interactions = p_interactions;
 }
 
-StringName Element::get_name() const {
-    return name;
+TypedDictionary<String, ElementInteraction> Element::get_interactions() const {
+    return interactions;
 }
 
-Variant Element::get_interaction(StringName p_element) const {
-    Variant ret;
-    GDVIRTUAL_CALL(_get_interaction, p_element, ret);
-    return ret;
+void Element::set_color(const Color &p_color) {
+    color = p_color;
+}
+
+Color Element::get_color() const {
+    return color;
 }
 
 void Element::_bind_methods() {
-    ClassDB::bind_method(D_METHOD("set_name", "name"), &Element::set_name);
-    ClassDB::bind_method(D_METHOD("get_name"), &Element::get_name);
+    ClassDB::bind_method(D_METHOD("set_interactions", "interactions"), &Element::set_interactions);
+    ClassDB::bind_method(D_METHOD("get_interactions"), &Element::get_interactions);
+    ClassDB::bind_method(D_METHOD("set_color", "color"), &Element::set_color);
+    ClassDB::bind_method(D_METHOD("get_color"), &Element::get_color);
 
-    // Standardize either using semicolons here or not
-    GDVIRTUAL_BIND(_get_interaction);
-
-    ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "name"), "set_name", "get_name");
+    ADD_PROPERTY(PropertyInfo(Variant::DICTIONARY, "interactions", PROPERTY_HINT_DICTIONARY_TYPE, vformat("%d/%d:*.tres;%d/%d:ElementInteraction", Variant::STRING, PROPERTY_HINT_FILE, Variant::OBJECT, PROPERTY_HINT_RESOURCE_TYPE)), "set_interactions", "get_interactions");
+    ADD_PROPERTY(PropertyInfo(Variant::COLOR, "color"), "set_color", "get_color");
 }

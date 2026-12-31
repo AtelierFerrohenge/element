@@ -7,6 +7,7 @@
 #include <godot_cpp/godot.hpp>
 
 #include "element.h"
+#include "element_interaction.h"
 
 using namespace godot;
 
@@ -16,6 +17,7 @@ void initialize_gdextension_types(ModuleInitializationLevel p_level)
         return;
     }
     GDREGISTER_CLASS(Element);
+    GDREGISTER_CLASS(ElementInteraction);
 }
 
 void uninitialize_gdextension_types(ModuleInitializationLevel p_level) {
